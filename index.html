@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نیلا</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #ffd9ec, #dcd6ff);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 500px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 20px 25px;
+}
+
+h1 {
+    margin: 0;
+    color: #5b3b73;
+    font-size: 32px;
+}
+
+.character {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 125px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.15);
+}
+
+.message {
+    width: 90%;
+    min-height: 80px;
+    background: white;
+    border-radius: 25px;
+    padding: 18px;
+    text-align: center;
+    font-size: 20px;
+    color: #333;
+    box-shadow: 0 5px 20px rgba(0,0,0,.1);
+}
+
+button {
+    border: none;
+    border-radius: 50%;
+    width: 85px;
+    height: 85px;
+    font-size: 38px;
+    background: #ff5ca8;
+    color: white;
+    box-shadow: 0 6px 18px rgba(0,0,0,.2);
+}
+
+button:active {
+    transform: scale(.92);
+}
+
+.small {
+    font-size: 14px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <h1>سلام! من نیلا هستم 👧</h1>
+
+    <div class="character">👧🏻</div>
+
+    <div class="message" id="message">
+        سلام کوچولو! 😊<br>
+        بیا با هم حرف بزنیم.
+    </div>
+
+    <button onclick="startListening()">🎤</button>
+
+    <div class="small">
+        روی میکروفون بزن و صحبت کن
+    </div>
+
+</div>
+
+<script>
+
+function startListening() {
+
+    const message = document.getElementById("message");
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        message.innerHTML =
+            "متأسفانه مرورگر این گوشی تشخیص صدا را پشتیبانی نمی‌کند 😔";
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "fa-IR";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    message.innerHTML = "دارم گوش می‌کنم... 👂😊";
+
+    recognition.start();
+
+    recognition.onresult = function(event) {
+
+        const text =
+            event.results[0][0].transcript;
+
+        message.innerHTML =
+            "تو گفتی:<br>«" + text + "»<br><br>" +
+            "خیلی خوب گفتی! ❤️";
+
+        speak("خیلی خوب گفتی! بیا با هم حرف بزنیم.");
+    };
+
+    recognition.onerror = function() {
+
+        message.innerHTML =
+            "صدات رو نشنیدم 😅 دوباره امتحان کن.";
+    };
+}
+
+function speak(text) {
+
+    const speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "fa-IR";
+    speech.rate = 1.15;
+    speech.pitch = 1.5;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(speech);
+}
+
+</script>
+
+</body>
+</html>
